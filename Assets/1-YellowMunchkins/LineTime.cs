@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class LineTime : MonoBehaviour
 {
-    private int velocity;
+    private double velocity;
     private int pts;
     [SerializeField] private Collider2D otherCollider;
     private Rigidbody2D rb;
@@ -23,7 +23,7 @@ public class LineTime : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = new Vector2(velocity, 0);
+        rb.linearVelocity = new Vector2((int)velocity, 0);
 
         //if space clicked, checkCollide
         //if not, reset
@@ -42,7 +42,9 @@ public class LineTime : MonoBehaviour
         if (rb.IsTouching(otherCollider))
         {
             pts++;
-            velocity*=1.2;
+            if(velocity < 16){
+            velocity*= 1.5;
+        }
             Reset();
             //Debug.Log("yuh");
         }
