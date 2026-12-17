@@ -1,0 +1,59 @@
+using UnityEngine;
+
+public class LineTime : MonoBehaviour
+{
+    private int velocity;
+    private int pts;
+    [SerializeField] private Collider2D otherCollider;
+    private Rigidbody2D rb;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        pts = 0;
+        GameObject goal = GameObject.FindWithTag("goal");
+        if (goal != null)
+        {
+        otherCollider = goal.GetComponent<Collider2D>();
+        }  
+      
+        velocity=1;
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        rb.linearVelocity = new Vector2(velocity, 0);
+
+        //if space clicked, checkCollide
+        //if not, reset
+        if(Input.GetKeyDown(KeyCode.Space)){
+            CheckCollide();
+        }
+        if(rb.position.x >= 8)
+        {
+            Reset();
+        }
+        
+    }
+
+    void CheckCollide()
+    {
+        if (rb.IsTouching(otherCollider))
+        {
+            pts++;
+            velocity*=1.2;
+            Reset();
+            //Debug.Log("yuh");
+        }
+        else
+        {
+            Reset();
+        }
+    }
+
+    void Reset()
+    {
+        rb.position = new Vector2(-8, -4);
+    }
+}
