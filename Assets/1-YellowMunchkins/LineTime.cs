@@ -6,11 +6,13 @@ public class LineTime : MonoBehaviour
     private int pts;
     [SerializeField] private Collider2D otherCollider;
     private Rigidbody2D rb;
+
+    private GameObject goal;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         pts = 0;
-        GameObject goal = GameObject.FindWithTag("goal");
+        goal = GameObject.FindWithTag("goal");
         if (goal != null)
         {
         otherCollider = goal.GetComponent<Collider2D>();
@@ -42,9 +44,13 @@ public class LineTime : MonoBehaviour
         if (rb.IsTouching(otherCollider))
         {
             pts++;
-            if(velocity < 16){
-            velocity*= 1.5;
-        }
+            if(velocity < 17){
+            velocity*= 1.2;
+            }
+            else
+            {
+                velocity /= 2;
+            }
             Reset();
             //Debug.Log("yuh");
         }
@@ -57,5 +63,6 @@ public class LineTime : MonoBehaviour
     void Reset()
     {
         rb.position = new Vector2(-8, -4);
+        goal.GetComponent<Randomize>().Move();
     }
 }
