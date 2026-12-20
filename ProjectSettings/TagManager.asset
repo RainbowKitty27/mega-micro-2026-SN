@@ -10,6 +10,7 @@ TagManager:
   - Object 4
   - Ground
   - goal
+  - pancake
   layers:
   - Default
   - TransparentFX

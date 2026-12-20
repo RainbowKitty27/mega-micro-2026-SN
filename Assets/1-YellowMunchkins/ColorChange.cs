@@ -1,26 +1,41 @@
 using UnityEngine;
+//using UnityEngine.Color;
 
 public class ColorChange : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public SpriteRenderer spriteRenderer;
-    public Pancakestatus pancake;
 
     void Start()
     {
-        pancake = pancake;
-      spriteRenderer = GetComponent<SpriteRenderer>();  
+        
+        spriteRenderer = GetComponent<SpriteRenderer>();  
     }
 
     // Update is called once per frame
     void Update()
     {
-        switch (pancake)
-        {
-            case Pancakestatus.Raw : spriteRenderer.color = Color.blue;
-            break;
-            case Pancakestatus.Burnt : spriteRenderer.color = Color.green;
-            break;
-        }
+    }
+    public void Raw()
+    {
+                spriteRenderer.color=  Color.white;
+
+    }
+    public void Burnt()
+    {
+                spriteRenderer.color= new Color(0.643f,0.467f,0.467f,1f);
+    }
+    public void Perfect()
+    {
+                spriteRenderer.color= new Color(0.886f,0.792f,0.792f,1f);
+
+    }
+    public void flip1()
+    {
+        
+    }
+    public void flip2()
+    {
+        
     }
 }

@@ -5,15 +5,23 @@ public class LineTime : MonoBehaviour
     private int pts;
     [SerializeField] private Collider2D otherCollider;
     private Rigidbody2D rb;
-    public Pancakestatus pancake;
     private GameObject goal;
+    private GameObject pancake;
+
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-        pancake = Pancakestatus.Raw;
         pts = 0;
         goal = GameObject.FindWithTag("goal");
+        pancake = GameObject.FindWithTag("pancake");
+        if(pancake == null)
+        {
+            Debug.Log("what");
+        }
+        pancake.GetComponent<ColorChange>().Raw();
+
+
         if (goal != null)
         {
         otherCollider = goal.GetComponent<Collider2D>();
@@ -35,16 +43,21 @@ public class LineTime : MonoBehaviour
         }
         if(rb.position.x >= 8)
         {
-            pancake = Pancakestatus.Crisp;
             Reset();
         }
         if (rb.IsTouching(otherCollider))
         {
-            pancake = Pancakestatus.Perfect;
+            pancake.GetComponent<ColorChange>().Perfect();
+            Debug.Log("Perfect");
         }
         else if (rb.position.x >= 0)
         {
-            pancake = Pancakestatus.Burnt;
+            pancake.GetComponent<ColorChange>().Burnt();
+            Debug.Log("Burnt");
+
+        }
+        else {
+            pancake.GetComponent<ColorChange>().Raw();
 
         }
         
@@ -75,7 +88,9 @@ public class LineTime : MonoBehaviour
     {
         rb.position = new Vector2(-8, -4);
         goal.GetComponent<Randomize>().Move();
-        pancake = Pancakestatus.Raw;
+        pancake.GetComponent<ColorChange>().Raw();
+
+        Debug.Log("Raw");
 
     }
 }

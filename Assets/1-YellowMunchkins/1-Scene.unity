@@ -590,7 +590,7 @@ GameObject:
   - component: {fileID: 1330726659}
   m_Layer: 0
   m_Name: pancake_0
-  m_TagString: Untagged
+  m_TagString: pancake
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -658,7 +658,7 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2255580716522117994, guid: ef845dac364be4e3e829767927fedb5e,
     type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6415094, g: 0.46297613, b: 0.46297613, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -736,7 +736,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2afc33e75f5af4cc4b1a25d534501a8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColorChange
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 1330726655}
 --- !u!1 &1668466700
 GameObject:
   m_ObjectHideFlags: 0
