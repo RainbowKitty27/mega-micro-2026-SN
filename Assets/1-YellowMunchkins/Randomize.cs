@@ -18,7 +18,7 @@ public class Randomize : MonoBehaviour
                 rb = GetComponent<Rigidbody2D>();
 
         rb.position = new Vector2(0, -4);
-        scaledown = 8;
+        scaledown = 6;
         transform.localScale = new Vector2((int)scaledown,1);
     }
 

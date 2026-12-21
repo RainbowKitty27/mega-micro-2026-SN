@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 public class LineTime : MonoBehaviour
 {
     private double velocity;
@@ -7,11 +8,13 @@ public class LineTime : MonoBehaviour
     private Rigidbody2D rb;
     private GameObject goal;
     private GameObject pancake;
+    private float time;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        time = 0;
         pts = 0;
         goal = GameObject.FindWithTag("goal");
         pancake = GameObject.FindWithTag("pancake");
@@ -27,13 +30,20 @@ public class LineTime : MonoBehaviour
         otherCollider = goal.GetComponent<Collider2D>();
         }  
         
-        velocity=1;
+        velocity=3;
         rb = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        
+        time+=Time.deltaTime;
+        Debug.Log(time);
+        if (time >= 15.0f)
+        {
+            End();
+        }
         rb.linearVelocity = new Vector2((int)velocity, 0);
 
         //if space clicked, checkCollide
@@ -71,10 +81,6 @@ public class LineTime : MonoBehaviour
             if(velocity < 17){
             velocity*= 1.2;
             }
-            else
-            {
-                velocity /= 2;
-            }
             Reset();
             //Debug.Log("yuh");
         }
@@ -92,5 +98,11 @@ public class LineTime : MonoBehaviour
 
         Debug.Log("Raw");
 
+    }
+    void End()
+    {
+        Destroy(gameObject);
+        Destroy(goal.gameObject);
+        Destroy(pancake.gameObject);
     }
 }
