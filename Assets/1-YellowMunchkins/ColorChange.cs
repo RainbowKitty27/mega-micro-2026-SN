@@ -18,20 +18,22 @@ public class ColorChange : MonoBehaviour
     }
     public void Raw()
     {
-                spriteRenderer.color=  Color.white;
+                spriteRenderer.sprite= Resources.Load<Sprite>("Raw");
 
     }
     public void Burnt()
     {
-                spriteRenderer.color= new Color(0.643f,0.467f,0.467f,1f);
+               spriteRenderer.sprite= Resources.Load<Sprite>("Burning");
+
     }
     public void Perfect()
     {
-                spriteRenderer.color= new Color(0.886f,0.792f,0.792f,1f);
+                spriteRenderer.sprite= Resources.Load<Sprite>("pancake");
 
     }
     public void flip1()
     {
+        
         
     }
     public void flip2()
