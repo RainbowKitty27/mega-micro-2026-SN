@@ -119,5 +119,6 @@ public class LineTime : MonoBehaviour
         Destroy(gameObject);
         Destroy(goal.gameObject);
         Destroy(pancake.gameObject);
+        Debug.Log(pts);
     }
 }
