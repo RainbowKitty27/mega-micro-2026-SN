@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
 public class LineTime : MonoBehaviour
 {
     private double velocity;
@@ -9,11 +10,16 @@ public class LineTime : MonoBehaviour
     private GameObject goal;
     private GameObject pancake;
     private float time;
+    private int flip;
+
+    public TextMeshProUGUI scoreText; 
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
+        flip = 1;
         time = 0;
         pts = 0;
         goal = GameObject.FindWithTag("goal");
@@ -73,7 +79,7 @@ public class LineTime : MonoBehaviour
         
     }
 
-    void CheckCollide()
+    private void CheckCollide()
     {
         if (rb.IsTouching(otherCollider))
         {
@@ -81,21 +87,30 @@ public class LineTime : MonoBehaviour
             if(velocity < 17){
             velocity*= 1.2;
             }
-            Reset();
-            //Debug.Log("yuh");
+            
+            
+        }
+        if(flip == 1)
+        {
+            flip = 2;
         }
         else
         {
-            Reset();
+            flip = 1;
         }
+
+            pancake.GetComponent<ColorChange>().Flip1(flip);
+
+            Invoke("Reset",1f);
+        
     }
 
-    void Reset()
+    private void Reset()
     {
+        
         rb.position = new Vector2(-8, -4);
+        
         goal.GetComponent<Randomize>().Move();
-        pancake.GetComponent<ColorChange>().Raw();
-
         Debug.Log("Raw");
 
     }
