@@ -303,6 +303,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LineTime
   otherCollider: {fileID: 1668466704}
   scoreText: {fileID: 0}
+  Pancake2: {fileID: 0}
 --- !u!50 &348288989
 Rigidbody2D:
   serializedVersion: 5
@@ -902,7 +903,7 @@ GameObject:
   - component: {fileID: 1330726660}
   m_Layer: 0
   m_Name: pancake_0
-  m_TagString: pancake
+  m_TagString: Object 1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1092,7 +1093,7 @@ GameObject:
   - component: {fileID: 1668466706}
   m_Layer: 0
   m_Name: Goal
-  m_TagString: goal
+  m_TagString: Object 2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

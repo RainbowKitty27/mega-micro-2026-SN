@@ -21,16 +21,21 @@ public class ColorChange : MonoBehaviour
     public void Raw()
     {
                 spriteRenderer.sprite= Resources.Load<Sprite>("Raw");
+                transform.localScale = new Vector2(.5f,.5f);
 
     }
     public void Burnt()
     {
                spriteRenderer.sprite= Resources.Load<Sprite>("Burning");
+               transform.localScale = new Vector2(.3f,.3f);
+
 
     }
     public void Perfect()
     {
                 spriteRenderer.sprite= Resources.Load<Sprite>("pancake");
+                transform.localScale = new Vector2(.2f,.2f);
+
 
     }
      public void Flip1(int flip)

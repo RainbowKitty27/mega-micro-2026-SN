@@ -13,18 +13,28 @@ public class LineTime : MonoBehaviour
     private int flip;
 
     [SerializeField] private TMP_Text scoreText;
+    AudioSource music;
+    [SerializeField] private AudioClip Pancake2;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         scoreText = FindFirstObjectByType<TMP_Text>();  
+        music = Managers.AudioManager.CreateAudioSource();
+        if(Pancake2 != null && music != null)
+        {
+            music.clip = Pancake2;
+            music.loop = true;
+            music.volume = 0.5f;
+            music.Play();
+        }
      
-        flip = 1;
+        flip = 0;
         time = 0;
         pts = 0;
-        goal = GameObject.FindWithTag("goal");
-        pancake = GameObject.FindWithTag("pancake");
+        goal = GameObject.FindWithTag("Object 2");
+        pancake = GameObject.FindWithTag("Object 1");
         if(pancake == null)
         {
             Debug.Log("what");
@@ -47,7 +57,7 @@ public class LineTime : MonoBehaviour
         
         time+=Time.deltaTime;
         Debug.Log(time);
-        if (time >= 15.0f)
+        if (time >= 12.0f)
         {
             End();
         }
@@ -86,8 +96,8 @@ public class LineTime : MonoBehaviour
         if (rb.IsTouching(otherCollider))
         {
             pts++;
-            if(velocity < 17){
-            velocity*= 1.2;
+            if(velocity < 20){
+            velocity*= 1.5;
             }
             
             
@@ -118,10 +128,14 @@ public class LineTime : MonoBehaviour
     }
     void End()
     {
-        Destroy(gameObject);
-        Destroy(goal.gameObject);
+        
         pancake.GetComponent<SpriteRenderer>().sprite = Resources.Load<Sprite>("Flipping");
         Debug.Log(pts);
         scoreText.text = "Score: "+ pts;
+        if (pts > 8)
+        {
+             Managers.MinigamesManager.DeclareCurrentMinigameWon();
+        }
+        
     }
 }

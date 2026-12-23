@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10b6289b71b71e942a2499ed4eb71c02, type: 3}
   m_Name: Minigame
   m_EditorClassIdentifier: 
-  sceneName: 1-Scene
-  gameTime: 0
-  instruction: Press
+  sceneName: 1-YellowMunchkins
+  gameTime: 15000
+  instruction: Flip
   title: Example Minigame
   creditsText: 'Example Example - Design
 
