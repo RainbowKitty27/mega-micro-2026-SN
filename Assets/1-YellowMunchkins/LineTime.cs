@@ -35,10 +35,6 @@ public class LineTime : MonoBehaviour
         pts = 0;
         goal = GameObject.FindWithTag("Object 2");
         pancake = GameObject.FindWithTag("Object 1");
-        if(pancake == null)
-        {
-            Debug.Log("what");
-        }
         pancake.GetComponent<ColorChange>().Raw();
 
 
@@ -56,7 +52,6 @@ public class LineTime : MonoBehaviour
     {
         
         time+=Time.deltaTime;
-        Debug.Log(time);
         if (time >= 10.0f)
         {
             End();
@@ -75,12 +70,10 @@ public class LineTime : MonoBehaviour
         if (rb.IsTouching(otherCollider))
         {
             pancake.GetComponent<ColorChange>().Perfect();
-            Debug.Log("Perfect");
         }
         else if (rb.position.x >= 0)
         {
             pancake.GetComponent<ColorChange>().Burnt();
-            Debug.Log("Burnt");
 
         }
         else {
@@ -123,14 +116,12 @@ public class LineTime : MonoBehaviour
         rb.position = new Vector2(-8, -4);
         
         goal.GetComponent<Randomize>().Move();
-        Debug.Log("Raw");
 
     }
     void End()
     {
         
         pancake.GetComponent<SpriteRenderer>().sprite = Resources.Load<Sprite>("Flipping");
-        Debug.Log(pts);
         scoreText.text = "Score: "+ pts;
         if (pts > 8)
         {
