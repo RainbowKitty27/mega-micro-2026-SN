@@ -57,7 +57,7 @@ public class LineTime : MonoBehaviour
         
         time+=Time.deltaTime;
         Debug.Log(time);
-        if (time >= 12.0f)
+        if (time >= 10.0f)
         {
             End();
         }
@@ -135,6 +135,10 @@ public class LineTime : MonoBehaviour
         if (pts > 8)
         {
              Managers.MinigamesManager.DeclareCurrentMinigameWon();
+        }
+        else
+        {
+            Managers.MinigamesManager.DeclareCurrentMinigameLost();
         }
         
     }
