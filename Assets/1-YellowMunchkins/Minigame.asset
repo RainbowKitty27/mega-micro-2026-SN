@@ -15,10 +15,11 @@ MonoBehaviour:
   sceneName: 1-YellowMunchkins
   gameTime: 15000
   instruction: Flip
-  title: Example Minigame
-  creditsText: 'Example Example - Design
+  title: Hopping Hotcakes
+  creditsText: 'Music and Programming - Abhisri Chowdhury
 
-    Blah Blah - Programming
+    Art - Niki Kondeti
 
-    <link=https://discord.gg/rREcZd72Az><color=#8888ff><u>EGaDS!</u></color></link>'
-  minigameScreenshot: {fileID: 0}
+'
+  minigameScreenshot: {fileID: -370723883428406018, guid: bd8d44382aeb7415cb89b1f2d464179c,
+    type: 3}
