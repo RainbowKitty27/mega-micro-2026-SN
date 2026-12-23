@@ -86,8 +86,8 @@ public class ColorChange : MonoBehaviour
 
         if(flipnum == 2){
         // --- PHASE 2: Teleport to the OTHER SIDE off-screen & Flip BACK ONTO STOVE ---
-        Vector2 reEntryStartPos = new Vector2(-5f, 12f); // High above the new X position (-5f)
-        Vector2 stovePos = new Vector2(0f, 0f);         // Target landing spot on the stove
+        Vector2 reEntryStartPos = new Vector2(-5f, 2.33f); // High above the new X position (-5f)
+        Vector2 stovePos = new Vector2(0f, 2.33f);         // Target landing spot on the stove
         rb.position = reEntryStartPos;
 
         elapsed = 0f;

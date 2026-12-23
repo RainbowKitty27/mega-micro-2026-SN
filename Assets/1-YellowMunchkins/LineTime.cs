@@ -12,13 +12,14 @@ public class LineTime : MonoBehaviour
     private float time;
     private int flip;
 
-    public TextMeshProUGUI scoreText; 
+    [SerializeField] private TMP_Text scoreText;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        scoreText = FindFirstObjectByType<TMP_Text>();  
+     
         flip = 1;
         time = 0;
         pts = 0;
@@ -81,6 +82,7 @@ public class LineTime : MonoBehaviour
 
     private void CheckCollide()
     {
+
         if (rb.IsTouching(otherCollider))
         {
             pts++;
@@ -101,7 +103,7 @@ public class LineTime : MonoBehaviour
 
             pancake.GetComponent<ColorChange>().Flip1(flip);
 
-            Invoke("Reset",1f);
+            Invoke("Reset",.2f);
         
     }
 
@@ -118,7 +120,8 @@ public class LineTime : MonoBehaviour
     {
         Destroy(gameObject);
         Destroy(goal.gameObject);
-        Destroy(pancake.gameObject);
+        pancake.GetComponent<SpriteRenderer>().sprite = Resources.Load<Sprite>("Flipping");
         Debug.Log(pts);
+        scoreText.text = "Score: "+ pts;
     }
 }
